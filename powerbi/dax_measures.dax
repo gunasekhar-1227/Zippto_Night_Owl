@@ -1,0 +1,267 @@
+-- =============================================================================
+-- Zippto Night Owl — Complete DAX Measures Library
+-- Paste each measure into a dedicated "_Measures" table in Power BI Desktop.
+-- Tables required: fact_orders_economics, fact_store_nights, dim_date,
+--                  dim_hour, dim_store, dim_customer, ab_experiment_results,
+--                  ab_weekly_novelty
+-- =============================================================================
+
+-- -----------------------------------------------------------------------------
+-- 1. EXECUTIVE OVERVIEW MEASURES
+-- -----------------------------------------------------------------------------
+
+Total Orders =
+COUNTROWS(fact_orders_economics)
+
+Delivered Orders =
+CALCULATE(
+    COUNTROWS(fact_orders_economics),
+    fact_orders_economics[status] = "DELIVERED"
+)
+
+Cancelled Orders =
+CALCULATE(
+    COUNTROWS(fact_orders_economics),
+    fact_orders_economics[status] = "CANCELLED"
+)
+
+Refunded Orders =
+CALCULATE(
+    COUNTROWS(fact_orders_economics),
+    fact_orders_economics[has_refund] = TRUE()
+)
+
+Gross GMV (Placed) =
+SUM(fact_orders_economics[gmv])
+
+Gross GMV (Delivered) =
+SUM(fact_orders_economics[gross_gmv_del])
+
+Discounts (Delivered) =
+SUM(fact_orders_economics[discount_del])
+
+Refund GMV (Delivered) =
+SUM(fact_orders_economics[refund_gmv_del])
+
+AOV (Gross GMV / Placed Order) =
+DIVIDE([Gross GMV (Placed)], [Total Orders])
+
+Net Revenue =
+SUM(fact_orders_economics[net_revenue])
+
+Merch Margin Gross (22%) =
+SUM(fact_orders_economics[merch_margin_gross])
+
+Refund Margin Adj (22%) =
+SUM(fact_orders_economics[refund_margin_adj])
+
+Delivery Fee Revenue =
+SUM(fact_orders_economics[del_fee_rev])
+
+Rider Cost =
+SUM(fact_orders_economics[rider_cost])
+
+Packaging Cost =
+SUM(fact_orders_economics[packaging_cost])
+
+Fixed Night Store Cost =
+SUM(fact_orders_economics[alloc_night_store_cost])
+
+CM1 (Before Fixed Cost) =
+SUM(fact_orders_economics[cm1_before_fixed])
+
+CM2 (After Fixed Cost) =
+SUM(fact_orders_economics[cm2_after_fixed])
+
+CM1 per Delivered Order =
+DIVIDE([CM1 (Before Fixed Cost)], [Delivered Orders])
+
+CM2 per Delivered Order =
+DIVIDE([CM2 (After Fixed Cost)], [Delivered Orders])
+
+On-Time Delivery % =
+DIVIDE(
+    CALCULATE(
+        COUNTROWS(fact_orders_economics),
+        fact_orders_economics[status] = "DELIVERED",
+        fact_orders_economics[is_on_time] = 1
+    ),
+    [Delivered Orders]
+)
+
+Cancellation Rate % =
+DIVIDE([Cancelled Orders], [Total Orders])
+
+Refund Rate (% of Delivered) =
+DIVIDE([Refunded Orders], [Delivered Orders])
+
+Avg Delivered Minutes =
+CALCULATE(
+    AVERAGE(fact_orders_economics[delivered_minutes]),
+    fact_orders_economics[status] = "DELIVERED"
+)
+
+Unique Ordering Customers =
+DISTINCTCOUNT(fact_orders_economics[customer_id])
+
+Repeat Customers (2+ Orders) =
+COUNTROWS(
+    FILTER(
+        SUMMARIZE(
+            fact_orders_economics,
+            fact_orders_economics[customer_id],
+            "OrdCnt", COUNTROWS(fact_orders_economics)
+        ),
+        [OrdCnt] >= 2
+    )
+)
+
+Repeat Rate % =
+DIVIDE([Repeat Customers (2+ Orders)], [Unique Ordering Customers])
+
+-- -----------------------------------------------------------------------------
+-- 2. NIGHT DELIVERY PROFITABILITY MEASURES (Page 2)
+-- -----------------------------------------------------------------------------
+
+Night Orders =
+CALCULATE(
+    [Total Orders],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Delivered Orders =
+CALCULATE(
+    [Delivered Orders],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Net Revenue =
+CALCULATE(
+    [Net Revenue],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Rider Cost =
+CALCULATE(
+    [Rider Cost],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Packaging Cost =
+CALCULATE(
+    [Packaging Cost],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Fixed Store Cost =
+-- Uses fact_store_nights so zero-order store-nights are ALWAYS included!
+SUM(fact_store_nights[night_store_fixed_cost])
+
+Night CM1 Total =
+CALCULATE(
+    [CM1 (Before Fixed Cost)],
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night CM2 Total =
+[Night CM1 Total] - [Night Fixed Store Cost]
+
+Night CM1 / Del Order =
+DIVIDE([Night CM1 Total], [Night Delivered Orders])
+
+Night CM2 / Del Order =
+DIVIDE([Night CM2 Total], [Night Delivered Orders])
+
+Store-Nights Count =
+COUNTROWS(fact_store_nights)
+
+Avg Night Del Orders / Store-Night =
+DIVIDE([Night Delivered Orders], [Store-Nights Count])
+
+Break-Even Del Orders / Store-Night =
+IF(
+    [Night CM1 / Del Order] > 0,
+    DIVIDE(2300, [Night CM1 / Del Order]),
+    BLANK()
+)
+
+Gap to Break-Even (Orders/SN) =
+[Avg Night Del Orders / Store-Night] - [Break-Even Del Orders / Store-Night]
+
+Profitability Color HEX =
+IF([CM2 per Delivered Order] >= 0, "#0F766E", "#DC2626")
+
+-- -----------------------------------------------------------------------------
+-- 3. EXPERIMENT ANALYSIS MEASURES (Page 3 — ITT, N = 42,000 Assigned Customers)
+-- -----------------------------------------------------------------------------
+
+Assigned Customers =
+COUNTROWS(dim_customer)
+
+Night Buyers (ITT) =
+CALCULATE(
+    DISTINCTCOUNT(fact_orders_economics[customer_id]),
+    dim_hour[is_night] = TRUE(),
+    dim_date[is_post_launch] = TRUE()
+)
+
+Night Conversion % (ITT) =
+DIVIDE([Night Buyers (ITT)], [Assigned Customers])
+
+Night Orders / Assigned Customer =
+DIVIDE([Night Orders], [Assigned Customers])
+
+Night CM1 / Assigned Customer =
+DIVIDE([Night CM1 Total], [Assigned Customers])
+
+Night CM2 / Assigned Customer =
+DIVIDE(
+    CALCULATE(
+        [CM2 (After Fixed Cost)],
+        dim_hour[is_night] = TRUE(),
+        dim_date[is_post_launch] = TRUE()
+    ),
+    [Assigned Customers]
+)
+
+Control Night Conv % =
+CALCULATE([Night Conversion % (ITT)], dim_customer[experiment_group] = "control")
+
+Treatment Night Conv % =
+CALCULATE([Night Conversion % (ITT)], dim_customer[experiment_group] = "free_delivery")
+
+Conversion Uplift (pp) =
+([Treatment Night Conv %] - [Control Night Conv %]) * 100
+
+Control Night Orders / Cust =
+CALCULATE([Night Orders / Assigned Customer], dim_customer[experiment_group] = "control")
+
+Treatment Night Orders / Cust =
+CALCULATE([Night Orders / Assigned Customer], dim_customer[experiment_group] = "free_delivery")
+
+Frequency Uplift % =
+DIVIDE([Treatment Night Orders / Cust] - [Control Night Orders / Cust], [Control Night Orders / Cust])
+
+Control Night AOV =
+CALCULATE([AOV (Gross GMV / Placed Order)], dim_hour[is_night] = TRUE(), dim_date[is_post_launch] = TRUE(), dim_customer[experiment_group] = "control")
+
+Treatment Night AOV =
+CALCULATE([AOV (Gross GMV / Placed Order)], dim_hour[is_night] = TRUE(), dim_date[is_post_launch] = TRUE(), dim_customer[experiment_group] = "free_delivery")
+
+AOV Difference (INR) =
+[Treatment Night AOV] - [Control Night AOV]
+
+Control Night CM1 / Cust =
+CALCULATE([Night CM1 / Assigned Customer], dim_customer[experiment_group] = "control")
+
+Treatment Night CM1 / Cust =
+CALCULATE([Night CM1 / Assigned Customer], dim_customer[experiment_group] = "free_delivery")
+
+Margin Diff / Assigned Cust (INR) =
+[Treatment Night CM1 / Cust] - [Control Night CM1 / Cust]

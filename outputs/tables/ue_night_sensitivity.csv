@@ -1,0 +1,5 @@
+scenario,cm2_total_inr,cm2_per_del_order
+"A. Primary (Literal cost sheet, 22% refund adj)",-714893.0511999999,-24.363325195106153
+B. Full refund write-off (100% spoiled goods),-1010511.7096,-34.43791396926013
+C. Naive (ignoring all -R refunds),-631513.4295999999,-21.521774515216574
+D. Primary + cancelled incur rider & pkg cost,-796338.0511999999,-27.138944593259037

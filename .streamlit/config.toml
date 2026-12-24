@@ -1,0 +1,74 @@
+# Zippto Night Owl — Locked Dark Midnight-Indigo Theme
+# Native Streamlit 1.69 config — always opens in Night Owl dark mode.
+
+[theme]
+base = "dark"
+font = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+headingFont = "'Geist':https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap"
+codeFont = "'Geist Mono':https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "13px"
+headingFontSizes = ["28px", "19px", "16px", "14px", "13px", "12px"]
+headingFontWeights = [700, 600, 600, 600, 500, 500]
+metricValueFontSize = "1.65rem"
+metricValueFontWeight = 700
+baseRadius = "0.85rem"
+buttonRadius = "0.6rem"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1rem"
+paddingBottom = "2.5rem"
+
+primaryColor = "#9B72FF"
+backgroundColor = "#11162B"
+secondaryBackgroundColor = "#1A213F"
+codeBackgroundColor = "#232C52"
+textColor = "#F1F5FF"
+linkColor = "#C4B5FD"
+borderColor = "#2E3A63"
+codeTextColor = "#E2E8F0"
+blueColor = "#60A5FA"
+greenColor = "#2DD4BF"
+yellowColor = "#FDE047"
+orangeColor = "#FB923C"
+redColor = "#F87171"
+violetColor = "#A78BFA"
+grayColor = "#94A3B8"
+chartCategoricalColors = [
+    "#9B72FF",
+    "#60A5FA",
+    "#2DD4BF",
+    "#F87171",
+    "#FDE047",
+    "#FB923C",
+    "#C4B5FD",
+    "#94A3B8",
+]
+chartSequentialColors = [
+    "#1C183B",
+    "#272252",
+    "#342B6E",
+    "#43378C",
+    "#5444AA",
+    "#6653C7",
+    "#7B66E0",
+    "#927CF2",
+    "#B09BF9",
+    "#D0C4FC",
+]
+dataframeBorderColor = "#2E3A63"
+dataframeHeaderBackgroundColor = "#161C36"
+dataframeHeaderTextColor = "#E2E8F0"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+backgroundColor = "#0D1224"
+secondaryBackgroundColor = "#1A213F"
+codeBackgroundColor = "#232C52"
+textColor = "#F1F5FF"
+borderColor = "#2E3A63"
+primaryColor = "#9B72FF"
+linkColor = "#C4B5FD"

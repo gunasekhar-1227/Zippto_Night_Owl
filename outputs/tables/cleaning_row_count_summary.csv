@@ -1,0 +1,10 @@
+stage,rows,delta,unique_order_id,notes
+0. Raw orders.csv,340249,0,336547,Original untouched raw file
+1. Remove test QA orders (is_test=True),339332,-917,335647,"All C_TEST_QA, T-prefix, gmv=1.0"
+2. Standardize city (13 -> 4 + strip),339332,0,335647,In-place standardization; raw kept in city_raw
+3. Convert legacy_pos UTC -> IST,339332,0,335647,Proven +330m offset; raw kept in created_at_raw
+4a. Drop strictly raw exact duplicates,338205,-1127,335647,All 15 original raw columns identical
+4b. Drop city-variant dupes (same src),337190,-1015,335647,Identical after city spelling/space fix
+4c. Drop dual-source UTC/IST dup pairs,335647,-1543,335647,Identical business fields; exact 330m offset
+5a. Base orders table (orders_clean),325642,-10005,325642,DELIVERED + CANCELLED unique orders
+5b. Refund events table (refunds_clean),10005,10005,10005,Separate -R refund adjustments (NOT deleted!)

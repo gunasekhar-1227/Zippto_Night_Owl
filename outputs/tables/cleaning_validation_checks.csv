@@ -1,0 +1,25 @@
+check,actual,expected,passed
+orders_clean.order_id unique,0,0,True
+refunds_clean.refund_order_id unique,0,0,True
+refunds_clean.base_order_id unique (max 1 refund/order),0,0,True
+test orders remaining in orders_clean,0,0,True
+orphan customer_id in orders_clean,0,0,True
+orphan store_id in orders_clean,0,0,True
+orphan rider_id in orders_clean,0,0,True
+order.city != store.city,0,0,True
+order.city != rider.city,0,0,True
+order.city != cust.city,0,0,True
+orders placed before signup_date,0,0,True
+night orders at non-night-enabled store,0,0,True
+pre-launch night orders (00-03 IST before 2026-09-28),0,0,True
+gmv <= 0 in orders_clean,0,0,True
+discount < 0 or discount > gmv,0,0,True
+discount > 0 with null promo_code,0,0,True
+discount == 0 with non-null promo_code,0,0,True
+NIGHT15 used outside night hours,0,0,True
+SAVE15 used inside night hours,0,0,True
+DELIVERED with null/non-positive delivered_minutes,0,0,True
+CANCELLED with non-null delivered_minutes,0,0,True
+invalid experiment_group values,0,0,True
+customers missing experiment assignment,0,0,True
+base orders after 2026-11-22 IST,0,0,True

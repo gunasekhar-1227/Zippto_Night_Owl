@@ -1,0 +1,41 @@
+# Python virtual environment
+.venv/
+venv/
+env/
+
+# Python cache & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Editor / local tool folders
+.vscode/
+.qodo/
+
+# Secrets & environment variables (never commit credentials)
+.env
+.env.*
+*.key
+*.pem
+secrets.*
+
+# Raw and intermediate datasets (do not commit customer-level or large raw files)
+# Download the original dataset from the official URL listed in README.md.
+data/raw/
+data/cleaned/
+data/processed/
+
+# DuckDB temporary / local database files
+*.duckdb
+*.duckdb.wal
+
+# OS & Microsoft Office temporary files
+Thumbs.db
+.DS_Store
+desktop.ini
+~$*
+*.tmp

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="96" y2="96" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1B2A4A"/>
+      <stop offset="58%" stop-color="#3B2A7A"/>
+      <stop offset="100%" stop-color="#6C3FC5"/>
+    </linearGradient>
+    <linearGradient id="wing" x1="20" y1="30" x2="76" y2="82" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#6C3FC5"/>
+    </linearGradient>
+  </defs>
+  <!-- Rounded badge background -->
+  <rect x="4" y="4" width="88" height="88" rx="22" fill="url(#bg)"/>
+  <!-- Subtle crescent moon accent -->
+  <circle cx="73" cy="21" r="7.5" fill="#FDE68A" opacity="0.92"/>
+  <circle cx="76.5" cy="19" r="6.5" fill="#463188"/>
+  <!-- Owl body silhouette -->
+  <path d="M48 22C35 22 25 32 25 46V64C25 74 34 80 48 80C62 80 71 74 71 64V46C71 32 61 22 48 22Z" fill="#FFFFFF" opacity="0.96"/>
+  <!-- Ear tufts -->
+  <path d="M27 33L23 19L37 26Z" fill="#C4B5FD"/>
+  <path d="M69 33L73 19L59 26Z" fill="#C4B5FD"/>
+  <!-- Wings -->
+  <path d="M25 48C19 52 17 61 22 69C26 67 29 63 31 57C31 53 29 49 25 48Z" fill="url(#wing)"/>
+  <path d="M71 48C77 52 79 61 74 69C70 67 67 63 65 57C65 53 67 49 71 48Z" fill="url(#wing)"/>
+  <!-- Face mask -->
+  <circle cx="38" cy="43" r="10.5" fill="#1B2A4A"/>
+  <circle cx="58" cy="43" r="10.5" fill="#1B2A4A"/>
+  <rect x="38" y="32.5" width="20" height="21" fill="#1B2A4A"/>
+  <!-- Glowing eyes -->
+  <circle cx="38" cy="43" r="6.5" fill="#FDE68A"/>
+  <circle cx="58" cy="43" r="6.5" fill="#FDE68A"/>
+  <circle cx="38.5" cy="43" r="3.4" fill="#1B2A4A"/>
+  <circle cx="58.5" cy="43" r="3.4" fill="#1B2A4A"/>
+  <circle cx="40" cy="41.5" r="1.2" fill="#FFFFFF"/>
+  <circle cx="60" cy="41.5" r="1.2" fill="#FFFFFF"/>
+  <!-- Beak -->
+  <path d="M48 47L43.8 53.5L48 56.5L52.2 53.5L48 47Z" fill="#F59E0B"/>
+  <!-- Chest chevron pattern -->
+  <path d="M40 65C43 68 45.5 68 48 65C50.5 68 53 68 56 65" stroke="#A78BFA" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+  <path d="M43 71C45 73.2 46.5 73.2 48 71C49.5 73.2 51 73.2 53 71" stroke="#6C3FC5" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+</svg>

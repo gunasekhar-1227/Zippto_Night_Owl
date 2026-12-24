@@ -1,0 +1,79 @@
+{
+  "name": "Zippto Night Owl Theme",
+  "dataColors": [
+    "#1B2A4A",
+    "#6C3FC5",
+    "#A78BFA",
+    "#0F766E",
+    "#DC2626",
+    "#64748B",
+    "#3B82F6",
+    "#C084FC"
+  ],
+  "background": "#F5F6FA",
+  "foreground": "#1B2A4A",
+  "tableAccent": "#6C3FC5",
+  "good": "#0F766E",
+  "neutral": "#64748B",
+  "bad": "#DC2626",
+  "textClasses": {
+    "callout": {
+      "fontSize": 22,
+      "fontFace": "Segoe UI Bold",
+      "color": "#1B2A4A"
+    },
+    "title": {
+      "fontSize": 13,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A4A"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1B2A4A"
+    },
+    "label": {
+      "fontSize": 9.5,
+      "fontFace": "Segoe UI",
+      "color": "#475569"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#E2E8F0" } },
+            "radius": 8
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": true,
+            "preset": "Bottom",
+            "color": { "solid": { "color": "#1B2A4A" } },
+            "transparency": 92
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F5F6FA" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}
