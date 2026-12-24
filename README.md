@@ -1,3 +1,14 @@
+
+## Project Deliverables
+
+| Deliverable | Link |
+|---|---|
+| Live Dashboard | [View Streamlit Dashboard](https://zippto-night-owly.streamlit.app/) |
+| Final Analysis Report | [View PDF Report](https://github.com/gunasekhar-1227/Zippto_Night_Owl/blob/main/outputs/reports/Zippto_Night_Owl_Final_Report.pdf) |
+| SQL Queries | [View SQL](./sql/) |
+| Python Notebooks | [View Notebooks](./notebooks/) |
+| AI Judgment Log | [View AI Judgment](./AI_JUDGMENT_LOG.md) |
+
 # Zippto Night Owl: Are Late-Night Orders Making or Losing Money?
 
 An end-to-end data analytics competition project settling the debate between Zippto's CFO and Growth team on midnight-to-4 AM grocery delivery and the randomized free-delivery experiment across four Indian cities (**Bengaluru, Mumbai, Gurugram, and Hyderabad**).
